@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaFood - Sistemə Giriş</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .login-container {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-box {
+            background: var(--card-bg);
+            border: 2px solid var(--neon-cyan);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            padding: 40px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #fff;
+            font-weight: bold;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: #0d1117;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 5px;
+        }
+        .form-group input:focus {
+            border-color: var(--neon-red);
+            outline: none;
+        }
+        .error-msg {
+            color: var(--neon-red);
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="japanese-bg-elements">
+        <div class="neon-sign neon-left">🔑</div>
+    </div>
+
+    <div class="login-container">
+        <div class="login-box">
+            <h2 style="color: #fff; margin-bottom: 10px;">Sistemə Giriş</h2>
+            <p style="color: #666; margin-bottom: 25px;">MegaFood by Jack</p>
+            
+            <div class="error-msg" id="error-text">İstifadəçi adı və ya şifrə yanlışdır!</div>
+
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>İstifadəçi Adı</label>
+                    <input type="text" id="username" required placeholder="Məs: jack_admin">
+                </div>
+                <div class="form-group">
+                    <label>Şifrə</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn-checkout" style="width: 100%; padding: 12px; margin-top: 10px;">Daxil Ol</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Təhlükəsizlik üçün ilkin giriş məlumatları (Bazasız sistem üçün)
+        const USERS = {
+            "jack": { pass: "jack123", role: "admin", redirect: "admin.html" },
+            "kassa": { pass: "kassa123", role: "staff", redirect: "dashboard.html" }
+        };
+
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const userInp = document.getElementById('username').value.trim();
+            const passInp = document.getElementById('password').value;
+            const errorText = document.getElementById('error-text');
+
+            // İstifadəçini yoxlayırıq
+            if (USERS[userInp] && USERS[userInp].pass === passInp) {
+                errorText.style.display = "none";
+                
+                // Brauzerin yaddaşına giriş etdiyimizi qeyd edirik (Təhlükəsizlik kilidi üçün)
+                sessionStorage.setItem('isLoggedIn', 'true');
+                sessionStorage.setItem('userRole', USERS[userInp].role);
+                
+                // Müvafiq səhifəyə yönləndiririk
+                window.location.href = USERS[userInp].redirect;
+            } else {
+                // Səhv şifrə mesajı
+                errorText.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MegaFood Sushi Restoran by Jack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ARXA FONDA HƏRƏKƏTLİ YAPON ATMOSFERİ -->
+    <div class="japanese-bg-elements">
+        <div class="neon-sign neon-left">メガフード</div>
+        <div class="neon-sign neon-right">寿司</div>
+        <!-- CSS ilə uçan sakura yarpaqları -->
+        <div class="sakura"></div>
+        <div class="sakura"></div>
+        <div class="sakura"></div>
+        <div class="sakura"></div>
+    </div>
+
+    <!-- Naviqasiya Paneli -->
+    <header class="navbar">
+        <div class="logo">MegaFood <span>by Jack</span></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Ana Səhifə</a></li>
+                <li><a href="#menu">Menyu</a></li>
+                <li><a href="dashboard.html" target="_blank" style="color: #00ffcc;">🖥️ İşçi Paneli (Kassa/Kuxna)</a></li>
+                <li><a href="admin.html">Admin</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" onclick="toggleCart()">
+            🍣 Səbət (<span id="cart-count">0</span>)
+        </div>
+    </header>
+
+    <!-- Hero Bölümü -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1 class="neon-text">MEGAFOOD</h1>
+            <h2 class="sub-neon">JAPANESE KITCHEN</h2>
+            <p>Jack-in xüsusi reseptləri ilə müasir Tokio ab-havası indi Bakıda!</p>
+            <a href="#menu" class="btn-main">Sifarişə Başla</a>
+        </div>
+    </section>
+
+    <!-- Menyu Bölümü -->
+    <section id="menu" class="menu-section">
+        <div class="categories">
+            <button class="tab-btn active" onclick="filterMenu('all')">Hamısı</button>
+            <button class="tab-btn" onclick="filterMenu('sushi')">🍣 Sushi</button>
+            <button class="tab-btn" onclick="filterMenu('fastfood')">🍔 Fastfud</button>
+            <button class="tab-btn" onclick="filterMenu('drinks')">🍹 İçkilər</button>
+        </div>
+
+        <div class="menu-grid" id="menu-container">
+            <!-- JavaScript məhsulları bura dolduracaq -->
+        </div>
+    </section>
+
+    <!-- Səbət Paneli -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <h3>Səbətiniz</h3>
+        <div class="cart-items" id="cart-items-container"></div>
+        <div class="cart-total">Cəmi: <span id="total-price">0</span> AZN</div>
+        <button class="btn-checkout" onclick="sendOrderLocal()">Kassaya Göndər</button>
+        <button class="btn-close" onclick="toggleCart()">Bağla</button>
+    </div>
+
+    <!-- 📍 REAL ƏLAQƏ VƏ ÜNVAN BÖLMƏSİ -->
+    <footer class="footer-section" style="background: #11141a; padding: 40px 8%; margin-top: 60px; border-top: 2px solid #ff0055; text-align: center;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 style="color: #fff; margin-bottom: 20px;">MegaFood <span style="color: #ff0055;">by Jack</span></h2>
+            <p style="color: #ffaa00; font-weight: bold; margin-bottom: 15px; font-size: 18px;">🛵 Çatdırılma Pulsuzdur!</p>
+            
+            <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 20px; color: #cbd5e1;">
+                <p>📞 <strong>Telefon:</strong> +994 55 750 44 56</p>
+                <p>📸 <strong>Instagram:</strong> @megafoodbine</p>
+            </div>
+            
+            <p style="color: #94a3b8; font-size: 14px;">
+                📍 <strong>Ünvan:</strong> Binə qəs., Rizvan Məmmədhüseynov küç., 12
+            </p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
